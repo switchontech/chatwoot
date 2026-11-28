@@ -6,6 +6,10 @@ class SuperAdmin::Devise::SessionsController < Devise::SessionsController
   end
 
   def create
+    if ChatwootApp.password_login_disabled?
+      redirect_to(super_admin_session_path, flash: { error: I18n.t('messages.password_login_disabled') }) && return
+    end
+
     redirect_to(super_admin_session_path, flash: { error: @error_message }) && return unless valid_credentials?
 
     sign_in(:super_admin, @super_admin)

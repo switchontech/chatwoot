@@ -242,3 +242,4 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
 end
 
 DeviseOverrides::SessionsController.prepend_mod_with('DeviseOverrides::SessionsController')
+DeviseOverrides::SessionsController.prepend(PasswordLoginGuard)

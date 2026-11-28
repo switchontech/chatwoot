@@ -29,6 +29,11 @@ module ChatwootApp
     enterprise? && !chatwoot_cloud? && %w[premium enterprise].include?(ChatwootHub.pricing_plan)
   end
 
+  # When true, email/password sign-in and password resets are rejected; users sign in via Google OAuth only.
+  def self.password_login_disabled?
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch('DISABLE_PASSWORD_LOGIN', false))
+  end
+
   def self.custom?
     @custom ||= root.join('custom').exist?
   end
