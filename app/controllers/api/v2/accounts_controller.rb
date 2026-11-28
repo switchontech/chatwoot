@@ -58,8 +58,9 @@ class Api::V2::AccountsController < Api::BaseController
   end
 
   def check_signup_enabled
-    # Email/password signup would bypass DISABLE_PASSWORD_LOGIN by creating a password user and a session.
-    raise ActionController::RoutingError, 'Not Found' if ChatwootApp.password_login_disabled?
+    # Unauthenticated email/password signup would bypass DISABLE_PASSWORD_LOGIN by creating a password user and a session.
+    # A signed-in user adding an account from the dashboard is still allowed.
+    raise ActionController::RoutingError, 'Not Found' if ChatwootApp.password_login_disabled? && current_user.blank?
     raise ActionController::RoutingError, 'Not Found' unless GlobalConfigService.account_signup_enabled?
   end
 
