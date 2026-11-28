@@ -110,6 +110,11 @@ export default {
     showEmailLogin() {
       return this.allowedLoginMethods.includes('email');
     },
+    hasNoLoginMethods() {
+      return (
+        !this.showEmailLogin && !this.showGoogleOAuth && !this.showSamlLogin
+      );
+    },
   },
   created() {
     if (this.ssoAuthToken) {
@@ -354,6 +359,12 @@ export default {
     >
       <div v-if="!email">
         <div class="flex flex-col gap-4">
+          <p
+            v-if="hasNoLoginMethods"
+            class="text-sm text-center text-n-slate-11"
+          >
+            {{ $t('LOGIN.NO_LOGIN_METHODS') }}
+          </p>
           <GoogleOAuthButton v-if="showGoogleOAuth" />
           <div v-if="showSamlLogin" class="text-center">
             <router-link
