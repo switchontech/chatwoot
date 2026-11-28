@@ -3,6 +3,7 @@ class DeviseOverrides::PasswordsController < Devise::PasswordsController
 
   skip_before_action :require_no_authentication, raise: false
   skip_before_action :authenticate_user!, raise: false
+  before_action :reject_when_password_login_disabled
 
   def create
     @user = User.from_email(params[:email])
@@ -32,6 +33,10 @@ class DeviseOverrides::PasswordsController < Devise::PasswordsController
     recoverable.confirmation_token = nil
     recoverable.reset_password_sent_at = nil
     recoverable.save!
+  end
+
+  def reject_when_password_login_disabled
+    build_response(I18n.t('messages.password_login_disabled'), :forbidden) if ChatwootApp.password_login_disabled?
   end
 
   def build_response(message, status)
