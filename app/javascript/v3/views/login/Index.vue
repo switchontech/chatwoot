@@ -107,6 +107,14 @@ export default {
     showSamlLogin() {
       return this.allowedLoginMethods.includes('saml');
     },
+    showEmailLogin() {
+      return this.allowedLoginMethods.includes('email');
+    },
+    hasNoLoginMethods() {
+      return (
+        !this.showEmailLogin && !this.showGoogleOAuth && !this.showSamlLogin
+      );
+    },
   },
   created() {
     if (this.ssoAuthToken) {
@@ -351,6 +359,12 @@ export default {
     >
       <div v-if="!email">
         <div class="flex flex-col gap-4">
+          <p
+            v-if="hasNoLoginMethods"
+            class="text-sm text-center text-n-slate-11"
+          >
+            {{ $t('LOGIN.NO_LOGIN_METHODS') }}
+          </p>
           <GoogleOAuthButton v-if="showGoogleOAuth" />
           <div v-if="showSamlLogin" class="text-center">
             <router-link
@@ -367,12 +381,16 @@ export default {
             </router-link>
           </div>
           <SimpleDivider
-            v-if="showGoogleOAuth || showSamlLogin"
+            v-if="showEmailLogin && (showGoogleOAuth || showSamlLogin)"
             :label="$t('COMMON.OR')"
             class="uppercase"
           />
         </div>
-        <form class="space-y-5" @submit.prevent="submitFormLogin">
+        <form
+          v-if="showEmailLogin"
+          class="space-y-5"
+          @submit.prevent="submitFormLogin"
+        >
           <FormInput
             v-model="credentials.email"
             name="email_address"
