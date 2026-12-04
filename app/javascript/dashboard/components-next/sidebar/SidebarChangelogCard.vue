@@ -4,6 +4,10 @@ import GroupedStackedChangelogCard from 'dashboard/components-next/changelog-car
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import changelogAPI from 'dashboard/api/changelog';
 
+defineOptions({
+  inheritAttrs: false,
+});
+
 const MAX_DISMISSED_SLUGS = 5;
 
 const { uiSettings, updateUISettings } = useUISettings();
@@ -78,6 +82,18 @@ const handleDismiss = slug => {
   }, 200);
 };
 
+const handleDismissAll = () => {
+  const slugs = unDismissedPosts.value.map(post => post.slug);
+  dismissingCards.value = slugs;
+  setTimeout(() => {
+    // Skips MAX_DISMISSED_SLUGS so posts past the cap don't come back; fetchChangelog prunes stale slugs
+    updateUISettings({
+      changelog_dismissed_slugs: [...dismissedSlugs.value, ...slugs],
+    });
+    dismissingCards.value = [];
+  }, 200);
+};
+
 const handleReadMore = () => {
   const currentPost = unDismissedPosts.value[currentIndex.value];
   if (currentPost?.slug) {
@@ -90,6 +106,11 @@ const handleImgClick = ({ index }) => {
   handleReadMore();
 };
 
+defineExpose({
+  isLoading,
+  unDismissedPosts,
+});
+
 onMounted(() => {
   fetchChangelog();
 });
@@ -98,12 +119,14 @@ onMounted(() => {
 <template>
   <GroupedStackedChangelogCard
     v-if="unDismissedPosts.length > 0"
+    v-bind="$attrs"
     :posts="unDismissedPosts"
     :current-index="currentIndex"
     :dismissing-slugs="dismissingCards"
     class="min-h-[240px] z-10"
     @read-more="handleReadMore"
     @dismiss="handleDismiss"
+    @dismiss-all="handleDismissAll"
     @img-click="handleImgClick"
   />
   <template v-else />
