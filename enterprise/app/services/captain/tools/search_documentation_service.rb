@@ -2,14 +2,19 @@ class Captain::Tools::SearchDocumentationService < Captain::Tools::BaseTool
   def self.name
     'search_documentation'
   end
-  description 'Search and retrieve documentation from knowledge base'
+  description "Search the business's own approved FAQs about its products, policies and processes. " \
+              'It does not cover how to use Chatwoot.'
 
-  param :query, desc: 'Search Query', required: true
+  parameter :query, description: 'Search Query', required: true
 
   def execute(query:)
     Rails.logger.info { "#{self.class.name}: #{query}" }
 
-    responses = assistant.responses.approved.search(query)
+    translated_query = Captain::Llm::TranslateQueryService
+                       .new(account: assistant.account)
+                       .translate(query, target_language: assistant.account.locale_english_name)
+
+    responses = assistant.responses.approved.search(translated_query)
 
     return 'No FAQs found for the given query' if responses.empty?
 

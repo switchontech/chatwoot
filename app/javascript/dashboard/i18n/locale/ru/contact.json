@@ -3,6 +3,7 @@
     "NOT_AVAILABLE": "Недоступен",
     "EMAIL_ADDRESS": "Email",
     "PHONE_NUMBER": "Номер телефона",
+    "WHATSAPP_USERNAME": "WhatsApp username",
     "IDENTIFIER": "Идентификатор",
     "COPY_SUCCESSFUL": "Скопировано в буфер обмена",
     "COMPANY": "Компания",
@@ -18,14 +19,18 @@
     "CREATED_AT_LABEL": "Создан",
     "NEW_MESSAGE": "Новое сообщение",
     "CALL": "Вызов",
-    "CALL_INITIATED": "Calling the contact…",
-    "CALL_FAILED": "Unable to start the call. Please try again.",
+    "CALL_INITIATED": "Вызов контакта…",
+    "CALL_FAILED": "Не удалось начать вызов. Повторите попытку.",
+    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
+    "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
+    "CLICK_TO_EDIT": "Click to edit",
     "VOICE_INBOX_PICKER": {
       "TITLE": "Выберите голосовую почту"
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Нет предыдущих диалогов, связанных с этим контактом.",
-      "TITLE": "Предыдущие диалоги"
+      "TITLE": "Предыдущие диалоги",
+      "VIEW_ALL": "View all conversations"
     },
     "LABELS": {
       "CONTACT": {
@@ -315,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Не удается заблокировать контакт. Пожалуйста, повторите попытку позже.",
         "UNBLOCK_SUCCESS_MESSAGE": "Этот контакт успешно разблокирован",
         "UNBLOCK_ERROR_MESSAGE": "Не удается разблокировать контакт. Пожалуйста, повторите попытку позже.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Импорт контактов",
-          "DESCRIPTION": "Импорт контактов из CSV-файла.",
-          "DOWNLOAD_LABEL": "Скачать образец csv-файла.",
-          "LABEL": "CSV файл:",
-          "CHOOSE_FILE": "Выбрать файлы",
-          "CHANGE": "Изменить",
-          "CANCEL": "Отменить",
-          "IMPORT": "Импортировать",
-          "SUCCESS_MESSAGE": "Вы будете уведомлены по электронной почте, когда импорт будет завершен.",
-          "ERROR_MESSAGE": "Произошла ошибка, попробуйте еще раз"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "Экспорт контактов",
-          "DESCRIPTION": "Быстрый экспорт csv файла с подробной информацией о ваших контактах",
-          "CONFIRM": "Экспорт",
-          "SUCCESS_MESSAGE": "Выполняется экспорт. Вы будете уведомлены по электронной почте, когда файл экспорта будет готов к загрузке.",
-          "ERROR_MESSAGE": "Произошла ошибка, попробуйте еще раз"
-        },
         "SORT_BY": {
           "LABEL": "Сортировать по",
           "OPTIONS": {
@@ -385,6 +371,7 @@
       "IDENTIFIER": "Идентификатор",
       "COUNTRY": "Страна",
       "CITY": "Город",
+      "COMPANY": "Компания",
       "CREATED_AT": "Дата создания",
       "LAST_ACTIVITY": "Последние действия",
       "REFERER_LINK": "Ссылка реферера",
@@ -399,6 +386,8 @@
       },
       "TITLE": "Фильтровать контакты",
       "EDIT_SEGMENT": "Редактировать сегмент",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Название сегмента",
         "INPUT_PLACEHOLDER": "Введите название сегмента"
@@ -457,8 +446,14 @@
           "INSTAGRAM": {
             "PLACEHOLDER": "Добавить Instagram"
           },
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
+          },
+          "TELEGRAM": {
+            "PLACEHOLDER": "Добавить Telegram"
+          },
           "TIKTOK": {
-            "PLACEHOLDER": "Add TikTok"
+            "PLACEHOLDER": "Добавить TikTok"
           },
           "LINKEDIN": {
             "PLACEHOLDER": "Добавить LinkedIn"
@@ -503,6 +498,7 @@
         "ATTRIBUTES": "Свойства",
         "HISTORY": "История",
         "NOTES": "Заметки",
+        "MEDIA": "Медиа",
         "MERGE": "Объединить"
       },
       "HISTORY": {
@@ -573,12 +569,16 @@
       "SEARCH_EMPTY_STATE_TITLE": "Нет контактов по вашему запросу 🔍",
       "LIST_EMPTY_STATE_TITLE": "Нет контактов в этом виде 📋",
       "ACTIVE_EMPTY_STATE_TITLE": "В данный момент нет активных контактов 🌙"
-    }
+    },
+    "LOAD_MORE": "Загрузить ещё"
   },
   "CONTACTS_BULK_ACTIONS": {
     "ASSIGN_LABELS": "Назначить метки",
+    "REMOVE_LABELS": "Remove Labels",
     "ASSIGN_LABELS_SUCCESS": "Метки успешно назначены.",
     "ASSIGN_LABELS_FAILED": "Failed to assign labels",
+    "REMOVE_LABELS_SUCCESS": "Labels removed successfully.",
+    "REMOVE_LABELS_FAILED": "Failed to remove labels",
     "DESCRIPTION": "Select the labels you want to add to the selected contacts.",
     "NO_LABELS_FOUND": "No labels available yet.",
     "SELECTED_COUNT": "Выбрано {count}",
@@ -600,6 +600,9 @@
     "CONTACT_SEARCH": {
       "ERROR_MESSAGE": "Поиск не удался. Пожалуйста, попробуйте еще раз."
     },
+    "CONTACT_CREATE": {
+      "ERROR_MESSAGE": "We couldn’t create the contact. Please try again."
+    },
     "FORM": {
       "GO_TO_CONVERSATION": "Просмотр",
       "SUCCESS_MESSAGE": "Сообщение успешно отправлено!",
@@ -607,7 +610,7 @@
       "NO_INBOX_ALERT": "Нет доступных входящих для начала разговора с этим контактом.",
       "CONTACT_SELECTOR": {
         "LABEL": "Кому:",
-        "TAG_INPUT_PLACEHOLDER": "Поиск контакта с именем, email или номером телефона",
+        "TAG_INPUT_PLACEHOLDER": "Введите не менее 2 символов для поиска по имени, электронной почте или номеру телефона",
         "CONTACT_CREATING": "Создание контакта..."
       },
       "INBOX_SELECTOR": {
@@ -618,9 +621,9 @@
         "SUBJECT_LABEL": "Тема :",
         "SUBJECT_PLACEHOLDER": "Введите тему email",
         "CC_LABEL": "Cc:",
-        "CC_PLACEHOLDER": "Поиск контакта с email адресом",
+        "CC_PLACEHOLDER": "Введите не менее 2 символов для поиска по электронной почте",
         "BCC_LABEL": "Bcc:",
-        "BCC_PLACEHOLDER": "Поиск контакта с email адресом",
+        "BCC_PLACEHOLDER": "Введите не менее 2 символов для поиска по электронной почте",
         "BCC_BUTTON": "Bcc"
       },
       "MESSAGE_EDITOR": {
